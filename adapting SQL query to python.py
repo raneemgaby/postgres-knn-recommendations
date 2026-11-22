@@ -2,10 +2,11 @@ import sqlalchemy as db
 import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 from sqlalchemy import text
+import os
 # 1. Connecting to the database using engine
-engine = db.create_engine(
-    "postgresql+psycopg2://postgres:secretpassword@localhost:5432/postgres"
-)
+engine = os.getenv(db.create_engine(
+    "postgresql+psycopg2://postgres:yourpassword@localhost:5432/postgres"
+))
 
 # 2. Write SQL query to fetch data from PostgreSQL
 query = "SELECT * FROM products LIMIT 10;"
