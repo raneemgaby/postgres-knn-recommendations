@@ -6,11 +6,11 @@ import sqlalchemy as db
 from sqlalchemy import text
 from sklearn.preprocessing import StandardScaler
 import numpy as np
-import os
+
 
 app = Flask(__name__)
 
-DATABASE_URL = os.getenv("postgresql+psycopg2://postgres:yourpassword@localhost:5432/postgres")
+DATABASE_URL = "postgresql+psycopg2://postgres:yourpassword@localhost:5432/postgres"
 engine = db.create_engine(DATABASE_URL)
 
 def ensure_recommendations_table():
